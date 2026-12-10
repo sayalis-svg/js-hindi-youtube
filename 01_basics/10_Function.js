@@ -531,12 +531,12 @@
 // A callback function is a function passed as an argument to another function, so the receiving function can execute it.
 // This is an important concept in JavaScript and frequently used in React, event handling, and asynchronous programming.
 
-function greet(name){
-    console.log("Hello" + name);
-}
-function processUser(callback){
-    console.log("sayali")
-}
+// function greet(name){
+//     console.log("Hello" + name);
+// }
+// function processUser(callback){
+//     console.log("sayali")
+// }
 // ****Virtual execution flow****
 // 1. greet is defined.
 // 2. processUser is defined with a parameter named callback.
@@ -546,11 +546,415 @@ function processUser(callback){
 // 6. JavaScript runs greet("Sayali").
 // 7. Output: Hello Sayali.
 
+// processUser(greet);   // Pass function reference
+// processUser(greet()); // Execute function immediately and pass its result
+
+// function calculate(a,b,callback){
+//     let result = a+b;
+//     callback(result);
+// }
+// function showResult(value){
+//     console.log(value);
+// }
+// calculate(10,20,showResult)
+
+// Real-world example: E-commerce checkout payment
+// Scenario: A customer purchases a laptop for ₹50,000.
+
+// After the payment is successful:
+// 1. Payment system confirms the payment.
+// 2. Order status changes to Paid.
+// 3. Success message is displayed.
+// 4. Invoice generation can be triggered.
+// We will use a callback to execute the success actions after payment succeeds.
+
+//step1: success callback function
+// function paymentsuccess (orderId){
+//     console.log("Payment successful!");
+//     console.log("Order ID",orderId);
+// }
+
+// //step2:payment processing function
+// function processPayment(amount,callback){
+//     console.log("Processing payment....");
+//     console.log("Amount:$" + amount)
+
+//     //simulating successful payment
+//     let paymentStatus = "success";
+//         if(paymentStatus === "success"){
+//              let orderId = "ORD101";
+//              callback(orderId);
+//         }
+// }
+
+// //step3:Execute payment
+// processPayment(50000,paymentsuccess);
+
+//****Another practical use: Payment failure
+// function paymentSuccess(){
+//     console.log("Order place successfully!")
+// }
+// function paymentFailed(){
+//     console.log("Payment failed. Please try again")
+// }
+// function processpayment(amount, successCallback, failurCallback)
+// {
+//     console.log("Processing $" + amount);
+
+//     let paymentStatus = "failed";
+
+//     if(paymentStatus === "success"){
+//         successCallback();
+//     }else{
+//         failurCallback();
+//     }
+// }
+
+// processpayment(50000,paymentSuccess, paymentFailed);
+
+//*************************************************** */
+// function showMessage() {
+//     console.log("Order successful");
+// }
+
+// function checkout(callback) {
+//     console.log("Checkout started");
+
+//     callback();
+// }
+
+// checkout(showMessage);
+
+// Remember this difference
+// Code	Meaning
+// checkout(showMessage)	Pass function as callback
+// checkout(showMessage())	Execute function immediately and pass its return value
+// callback()	Execute the function stored in callback
 
 
+// function sendEmail(){
+//     console.log("Email sent successfully");
+// }
+
+// function registerUser(callback){
+//     console.log("User registered");
+//     callback();
+// }
+// registerUser(sendEmail);
+// User registered
+// Email sent successfully
+
+//***********Important concept*************************
+// The order depends on where the callback is called inside the receiving function.
+
+//Callback Functions — Concept 15 Callback with parameters
+ 
+// function showOrder(orderId){
+//     console.log("Oder ID:", orderId);
+// }
+// function placeOrder(callback){
+//     let orderId = "ORD101";
+
+//     console.log("Order placed");
+
+//     callback(orderId)
+// }
+// placeOrder(showOrder);
+// Order placed
+// Oder ID: ORD101
+
+//************************************* */
+// function calculateTotal(price, quantity, callback) {
+//     let total = price * quantity;
+//     callback(total);
+// }
+
+// function showTotal(amount) {
+//     console.log("Final Total:", amount);
+// }
+
+// calculateTotal(500, 3, showTotal);
+
+// Scenario: Shopping Cart
+//  function displayBill(amount){
+//     console.log("Final Bill: ", amount);
+//  }
+
+//  function calculateBill(price, quantity, callback){
+//    let discount = 200;
+//     let amount = price * quantity - discount;
+//     callback(amount)
+//  }
+//   calculateBill(800, 2, displayBill );//Final Bill:  1400
+
+//****Functions – Callback with Anonymous Function****** */
+//1.JavaScript also allows us to pass a function directly without giving it a separate name.
+// This is called an Anonymous Callback Function.
+
+// function calculatesBill(price, quantity, callback){
+//     let total = price*quantity;
+//     callback(total);
+// }
+// calculatesBill(800, 2, function(amount){
+//     console.log("Final Bill: ",amount)
+// });
+// 2. Execution Flow
+// 1. JavaScript calls calculateBill(800, 2, ...).
+// 2. price receives 800.
+// 3. quantity receives 2.
+// 4. The anonymous function is passed into the callback parameter.
+// 5. total becomes 800 * 2 = 1600.
+// 6. callback(total) executes the anonymous function.
+// 7. amount receives 1600.
+// 8. The final bill is printed.
+
+// Developer perspective: Anonymous callbacks are useful 
+// when a function is needed only once, such as event handling, array methods, and asynchronous operations.
 
 
+// function calculateprice(price,callback){
+//     total = price + 100;
+//     callback(total)
+// }
+// calculateprice(10000, function(amount){
+//     console.log("Final Amount: ",amount);
+// })//Final Amount:  10100
+
+// One Important Callback Concept
+// What is the difference?
+// processOrder(displayMessage);   // A
+// processOrder(displayMessage()); // B
 
 
+// - A: Passes the function reference.
+// - B: Calls the function immediately and passes its return value.
+// This distinction is important in real React event handlers too.
+
+//**Function Reference vs Function Execution in JavaScript */
+// 1. Function Reference
+// A function reference means passing or storing the function itself without executing it.
+
+// Syntax:
+// function greet() {
+//     console.log("Hello Sayali");
+// }
+
+// let message = greet;
+
+// message();
+
+// Execution Flow:
+// 1. JavaScript creates the greet function.
+// 2. message = greet assigns the function reference to message.
+// 3. No function execution happens at the assignment.
+// 4. message() calls the function.
+// 5. "Hello Sayali" is printed.
+// Think of it as giving someone a phone number. You are sharing the contact, not making the call.
+
+// 2. Function Execution
+// Function execution means calling a function using parentheses ().
+
+// Function execution means calling a function using parentheses ().
+
+// Syntax:
+// function greet() {
+//     console.log("Hello Sayali");
+// }
+
+// greet();
+
+// Execution Flow:
+// 1. JavaScript creates the function.
+// 2. greet() calls the function.
+// 3. The function body executes immediately.
+// 4. "Hello Sayali" is printed.
+
+// 3. Main Difference
+// Function Reference	Function Execution
+// greet	greet()
+// Does not execute immediately	Executes immediately
+// Refers to the function	Calls the function
+// Can be passed as a callback	Passes the return value if used as an argument
+
+// 4. Important Developer Example – Callback
+// function showMessage() {
+//     console.log("Welcome!");
+// }
+
+// function processUser(callback) {
+//     console.log("Processing user...");
+//     callback();
+// }
+
+// // Function reference
+// processUser(showMessage);
+// Processing user...
+// Welcome!
+// Here, showMessage is passed as a reference. It executes later when callback() is called.
+
+// What happens if we use showMessage()?
+// function showMessage() {
+//     console.log("Welcome!");
+// }
+
+// function processUser(callback) {
+//     console.log("Processing user...");
+//     console.log(callback);
+// }
+
+// processUser(showMessage());
+// Welcome!
+// Processing user...
+// undefined
+
+// 5. Real-World React.js Example
+// This distinction is especially important in React event handlers.
+
+// Correct – Function Reference
+// function handleSubmit() {
+//     console.log("Form Submitted");
+// }
+
+// <button onClick={handleSubmit}>
+//     Submit
+// </button>
+// React receives the function reference and calls it when the user clicks.
 
 
+// Incorrect for this use case – Immediate Execution
+// <button onClick={handleSubmit()}>
+//     Submit
+// </button>
+// Here, handleSubmit() executes during rendering instead of waiting for the click.
+
+// 6. Quick Revision
+// Remember this rule
+// functionName                                Reference
+// Passing or assigning the function itself.
+
+// functionName()                              Execution
+// Calling the function immediately.
+
+
+// function calculate() {
+//     console.log("Calculating...");
+//     return 500;
+// }
+
+// let result = calculate;
+
+// console.log(result);//[Function: calculate]
+// - calculate passes the function reference to result.
+// - No () means the function does not execute.
+// - console.log(result) displays the function itself.
+
+//*********** */
+// function calculateTotal(price, quantity) {
+//     let total = price * quantity;
+//     return total;
+// }
+
+// let bill = calculateTotal(500, 3);
+
+// console.log(bill);
+
+// //********* */
+// function calculateBill(amount, delivery = 50) {
+//     return amount + delivery;
+// }
+
+// console.log(calculateBill(500, 0));
+// console.log(calculateBill(500));
+
+// //******************** */
+// greet();
+
+// function greet() {
+//     console.log("Hello Developer");
+// }
+// //*********** */
+// const calculate = (a, b) => a * b;
+
+// console.log(calculate(10, 5));
+
+// //***************** */
+// function calculate(a, b) {
+//     console.log(a + b);
+// }
+
+// let result = calculate(10, 20);
+
+// console.log("Result:", result);
+
+// //************** */
+// function showUser() {
+//     let username = "Sayali";
+//     console.log(username);
+// }
+
+// showUser();
+
+// console.log(username);
+//Sayali
+//ReferenceError: username is not defined
+
+// Remember: Variables declared inside a function using let or const are function-local and 
+// cannot be accessed directly outside it.
+
+//************************ */
+// function calculateBill(price, callback) {
+//     let total = price + 100;
+//     callback(total);
+// }
+
+// function displayBill(amount) {
+//     console.log("Final Bill:", amount);
+// }
+
+// calculateBill(500, displayBill);// Final Bill: 600
+// Remember: A callback allows one function to execute another function at a specific point in its execution.
+
+//**************************************************** */
+// if (true) {
+//     var a = 10;
+//     let b = 20;
+//     const c = 30;
+// }
+
+// console.log(a);
+// console.log(b);
+// console.log(c);// 10, then ReferenceError
+
+//*********************************** */
+// greet();
+
+// const greet = function() {
+//     console.log("Hello Developer");//ReferenceError: Cannot access 'greet' before initialization
+// };
+
+//****************************************************** */
+// function calculate() {
+//     console.log("Calculating...");
+//     return 500;
+// }
+
+// let result = calculate;
+
+// console.log(result());//Calculating...
+                        //500
+//********************* */
+//  function first(callback) {
+//     console.log("First");
+
+//     callback();
+
+//     console.log("Third");
+// }
+
+// function second() {
+//     console.log("Second");
+// }
+// first(second);  
+//  First
+// Second
+// Third                    
